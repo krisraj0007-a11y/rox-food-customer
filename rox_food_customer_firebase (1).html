@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROX FOOD | Customer</title>
+<meta name="theme-color" content="#e53935">
+<style>
+:root{--red:#e53935;--dark:#171717;--muted:#777;--bg:#f7f7f8;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--dark)}
+header{background:linear-gradient(135deg,#e53935,#b71c1c);color:white;padding:22px 18px 28px;border-radius:0 0 24px 24px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:25px;font-weight:900;letter-spacing:1px}.tag{font-size:12px;opacity:.9}
+.wrap{max-width:650px;margin:auto;padding:16px}.location{font-size:13px;opacity:.9;margin-top:16px}
+.search{width:100%;padding:14px;border:0;border-radius:13px;margin-top:15px;font-size:15px}
+h2{font-size:19px;margin:22px 0 12px}.chips{display:flex;gap:9px;overflow:auto}.chip{background:white;border:1px solid #eee;border-radius:20px;padding:10px 14px;white-space:nowrap;font-size:13px}
+.card{background:var(--card);border-radius:16px;padding:15px;margin:10px 0;box-shadow:0 4px 18px #00000008}
+.restaurant{display:flex;gap:13px;align-items:center}.emoji{width:62px;height:62px;border-radius:14px;background:#fff0ed;display:grid;place-items:center;font-size:30px}
+.name{font-weight:800}.sub{color:var(--muted);font-size:13px;margin-top:5px}.price{font-weight:700;color:var(--red)}
+button{border:0;background:var(--red);color:#fff;padding:11px 15px;border-radius:10px;font-weight:700;cursor:pointer}
+button.secondary{background:#f2f2f2;color:#333}button:disabled{opacity:.5}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.hidden{display:none!important}
+input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0 10px;font-size:14px}
+label{font-size:13px;font-weight:700}.small{font-size:12px;color:var(--muted);line-height:1.5}
+#notice{padding:11px;border-radius:10px;background:#fff4e5;color:#754c00;font-size:13px;margin:12px 0}
+footer{text-align:center;padding:25px 10px;color:#888;font-size:12px}
+.itemline{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #eee}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">ROX FOOD</div><div class="tag">Good food. Delivered with care.</div></div><button id="accountBtn" class="secondary" style="background:#ffffff22;color:white">Login</button></div><div class="location">Delivering in <b>Banka, Bihar</b></div><input class="search" id="search" placeholder="Search restaurants or dishes..."></header>
+<main class="wrap">
+<div id="notice">Connect to your ROX FOOD account to place an order.</div>
+<section id="auth" class="card">
+<h2>Your account</h2>
+<label>Email</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+<label>Password</label><input id="password" type="password" placeholder="At least 6 characters" autocomplete="current-password">
+<div class="row"><button id="signup">Create account</button><button id="login" class="secondary">Login</button></div>
+<p class="small">Use the same email and password whenever you return.</p>
+<button id="logout" class="secondary hidden">Logout</button>
+</section>
+<h2>Explore categories</h2>
+<div class="chips"><div class="chip">🍕 Pizza</div><div class="chip">🍔 Burgers</div><div class="chip">🍜 Chinese</div><div class="chip">🍛 Indian</div><div class="chip">🥤 Drinks</div></div>
+<h2>Popular near you</h2>
+<div id="restaurants">
+<div class="card restaurant" data-search="spice garden biryani indian"><div class="emoji">🍛</div><div style="flex:1"><div class="name">Spice Garden</div><div class="sub">Indian • Biryani • North Indian</div><div class="sub">Popular choice in Banka</div></div><span class="price">4.5 ★</span></div>
+<div class="card restaurant" data-search="pizza corner pizza fast food"><div class="emoji">🍕</div><div style="flex:1"><div class="name">Pizza Corner</div><div class="sub">Pizza • Fast Food</div><div class="sub">Freshly prepared</div></div><span class="price">4.3 ★</span></div>
+<div class="card restaurant" data-search="royal burger burger snacks"><div class="emoji">🍔</div><div style="flex:1"><div class="name">Royal Burger</div><div class="sub">Burgers • Snacks</div><div class="sub">Quick bites</div></div><span class="price">4.2 ★</span></div>
+</div>
+<h2>Quick order demo menu</h2>
+<div class="card">
+<div class="itemline"><div><b>Veg Biryani</b><div class="sub">Aromatic rice and vegetables</div></div><div><span class="price">₹120</span> <button onclick="addItem('Veg Biryani',120)">Add</button></div></div>
+<div class="itemline"><div><b>Paneer Pizza</b><div class="sub">Cheese and paneer topping</div></div><div><span class="price">₹199</span> <button onclick="addItem('Paneer Pizza',199)">Add</button></div></div>
+<div class="itemline"><div><b>Veg Burger</b><div class="sub">Crispy vegetable patty</div></div><div><span class="price">₹79</span> <button onclick="addItem('Veg Burger',79)">Add</button></div></div>
+</div>
+<section class="card">
+<div class="row"><h2 style="margin:0">Your cart</h2><button class="secondary" onclick="clearCart()">Clear</button></div>
+<div id="cartItems" class="small" style="margin-top:12px">Your cart is empty.</div>
+<div class="row" style="margin-top:14px"><b>Total</b><b id="total">₹0</b></div>
+<label style="display:block;margin-top:15px">Delivery address</label><textarea id="address" rows="2" placeholder="House / street / landmark, Banka"></textarea>
+<button id="placeOrder" style="width:100%;margin-top:8px">Place order</button>
+<p class="small">This starter build saves orders to Firestore when your Firebase rules allow it. Restaurant listings and menu items above are sample content.</p>
+</section>
+<section class="card"><h2>My recent orders</h2><div id="orders" class="small">Login to view your orders.</div></section>
+</main>
+<footer>Created by K R I S राज<br>ROX FOOD • Banka, Bihar</footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyC-iiuSJuxga6FDi9cFz7dS4MikFfy6O80",
+  authDomain: "rox-food.firebaseapp.com",
+  projectId: "rox-food",
+  storageBucket: "rox-food.firebasestorage.app",
+  messagingSenderId: "996164941480",
+  appId: "1:996164941480:web:a2b3ab57227183d2b8349d"
+};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(), db=firebase.firestore();
+let cart=[];
+const $=id=>document.getElementById(id);
+function say(t){$('notice').textContent=t}
+function addItem(name,price){let x=cart.find(i=>i.name===name);if(x)x.qty++;else cart.push({name,price,qty:1});renderCart()}
+function clearCart(){cart=[];renderCart()}
+function renderCart(){
+ $('cartItems').innerHTML=cart.length?cart.map(i=>`<div class="itemline"><span>${i.name} × ${i.qty}</span><b>₹${i.price*i.qty}</b></div>`).join(''):'Your cart is empty.';
+ $('total').textContent='₹'+cart.reduce((s,i)=>s+i.price*i.qty,0);
+}
+$('signup').onclick=async()=>{try{await auth.createUserWithEmailAndPassword($('email').value.trim(),$('password').value);say('Account created successfully.');}catch(e){say(e.message)}};
+$('login').onclick=async()=>{try{await auth.signInWithEmailAndPassword($('email').value.trim(),$('password').value);say('Logged in successfully.');}catch(e){say(e.message)}};
+$('logout').onclick=()=>auth.signOut();
+$('accountBtn').onclick=()=>{$('auth').scrollIntoView({behavior:'smooth'})};
+auth.onAuthStateChanged(async user=>{
+ $('logout').classList.toggle('hidden',!user);$('signup').classList.toggle('hidden',!!user);$('login').classList.toggle('hidden',!!user);
+ $('accountBtn').textContent=user?'Account':'Login';
+ if(user){say('Logged in as '+user.email+'. You can place an order.');loadOrders(user)}else{$('orders').textContent='Login to view your orders.';say('Please login or create an account to place an order.')}
+});
+async function loadOrders(user){
+ try{const snap=await db.collection('orders').where('customerId','==',user.uid).limit(10).get();
+ $('orders').innerHTML=snap.empty?'No orders yet.':snap.docs.map(d=>{let x=d.data();return `<div class="itemline"><span>${(x.items||[]).map(i=>i.name+' × '+i.qty).join(', ')}<br><small>${x.createdAt&&x.createdAt.toDate?x.createdAt.toDate().toLocaleString():'Just now'}</small></span><b>${x.status||'Pending'}</b></div>`}).join('');
+ }catch(e){$('orders').textContent='Could not load orders: '+e.message}
+}
+$('placeOrder').onclick=async()=>{
+ const user=auth.currentUser;if(!user){say('Please login first.');$('auth').scrollIntoView({behavior:'smooth'});return}
+ if(!cart.length){say('Please add an item to your cart first.');return}
+ const address=$('address').value.trim();if(!address){say('Please enter your delivery address.');return}
+ const btn=$('placeOrder');btn.disabled=true;btn.textContent='Placing order...';
+ try{
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const ref=await db.collection('orders').add({
+   customerId:user.uid,customerEmail:user.email||'',items:cart.map(i=>({...i})),total,
+   deliveryAddress:address,status:'pending',restaurantStatus:'new',createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  cart=[];renderCart();say('Order placed! Order ID: '+ref.id);await loadOrders(user);
+ }catch(e){say('Order not saved: '+e.message+'. Check Firestore Rules and internet connection.')}
+ finally{btn.disabled=false;btn.textContent='Place order'}
+};
+$('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#restaurants .restaurant').forEach(el=>el.style.display=el.dataset.search.includes(q)?'flex':'none')});
+</script>
+</body></html>
